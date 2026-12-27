@@ -1,0 +1,456 @@
+/* Minigame Host Overlay */
+.mg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(8, 4, 20, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.mg-frame {
+  width: 100%;
+  max-width: 760px;
+  max-height: 94vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 200, 87, 0.55) rgba(20, 12, 38, 0.65);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(170deg, rgba(36, 20, 68, 0.98), rgba(16, 10, 34, 0.98));
+  border: 1.5px solid var(--border-gold-strong);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(255, 165, 50, 0.18);
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 209, 102, 0.22);
+  padding-bottom: 10px;
+}
+
+.mg-title-block h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  color: var(--gold-bright);
+}
+
+.mg-title-block p {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-soft);
+}
+
+.mg-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.mg-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 209, 102, 0.34);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.mg-chip.warn {
+  border-color: var(--ruby);
+  color: #ffc1cb;
+  background: rgba(255, 92, 119, 0.18);
+}
+
+.mg-canvas-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.mg-canvas {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(255, 209, 102, 0.45);
+  background: #120b24;
+  display: block;
+  touch-action: none;
+}
+
+.mg-result-banner {
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.mg-result-banner.win {
+  background: rgba(65, 226, 150, 0.16);
+  border: 1px solid rgba(65, 226, 150, 0.6);
+}
+
+.mg-result-banner.lose {
+  background: rgba(255, 92, 119, 0.16);
+  border: 1px solid rgba(255, 92, 119, 0.55);
+}
+
+.mg-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* Colour Memory */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 165px));
+  gap: 14px;
+  justify-content: center;
+  margin: 8px auto;
+}
+
+.memory-tile {
+  aspect-ratio: 1;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 0.72;
+  transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+}
+
+.memory-tile:hover:not(:disabled) {
+  transform: scale(1.03);
+  opacity: 0.9;
+}
+
+.memory-tile.lit {
+  opacity: 1;
+  transform: scale(1.06);
+  border-color: #fff;
+  box-shadow: 0 0 32px currentColor, inset 0 0 22px rgba(255, 255, 255, 0.55);
+}
+
+.memory-tile .tile-symbol {
+  font-size: 2.2rem;
+}
+
+/* Rangoli Rotation */
+.rotation-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.rotation-svg {
+  width: min(360px, 84vw);
+  height: min(360px, 84vw);
+  cursor: pointer;
+}
+
+/* Sacred Path */
+.sacred-path-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sacred-svg {
+  width: min(380px, 86vw);
+  height: min(340px, 76vw);
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle, #2a174a 0%, #130b26 80%);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+}
+
+/* Mirror Magic */
+.mirror-grid {
+  display: grid;
+  gap: 4px;
+  justify-content: center;
+  margin: 4px auto;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: #0d1629;
+  border: 1px solid rgba(77, 225, 255, 0.36);
+}
+
+.mirror-cell {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: rgba(30, 52, 82, 0.55);
+  border: 1px solid rgba(110, 175, 230, 0.22);
+  display: grid;
+  place-items: center;
+  position: relative;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.mirror-cell.clickable {
+  cursor: pointer;
+}
+
+.mirror-cell.clickable:hover {
+  background: rgba(54, 96, 145, 0.72);
+  border-color: var(--cyan);
+}
+
+.mirror-cell.wall {
+  background: #1a2236;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.mirror-cell.target-lit {
+  background: rgba(255, 209, 102, 0.24);
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.55);
+}
+
+/* Wind Master */
+.wind-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 12px 0;
+}
+
+.wind-switch {
+  width: 112px;
+  padding: 16px 10px;
+  border-radius: 18px;
+  background: rgba(26, 52, 84, 0.85);
+  border: 2px solid rgba(77, 225, 255, 0.42);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.wind-switch:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+}
+
+.wind-switch.active {
+  background: linear-gradient(145deg, rgba(77, 225, 255, 0.36), rgba(65, 226, 150, 0.3));
+  border-color: #9ff3ff;
+  box-shadow: 0 0 22px rgba(77, 225, 255, 0.55);
+}
+
+.wind-switch.wrong {
+  background: rgba(255, 92, 119, 0.32);
+  border-color: var(--ruby);
+}
+
+/* Sweet Shop Rush */
+.sweet-customer-box {
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(94, 34, 62, 0.55);
+  border: 1px solid rgba(255, 198, 92, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.order-bubbles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.order-item {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20, 12, 38, 0.85);
+  border: 1px solid rgba(255, 214, 102, 0.45);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.order-item.done {
+  background: rgba(65, 226, 150, 0.25);
+  border-color: var(--emerald);
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+.sweet-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(96px, 140px));
+  gap: 10px;
+  justify-content: center;
+}
+
+.sweet-btn {
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: rgba(58, 28, 66, 0.88);
+  border: 1.5px solid rgba(255, 209, 102, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.sweet-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.sweet-btn span.emoji {
+  font-size: 1.8rem;
+}
+
+/* Decoration Designer */
+.deco-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px;
+  border-radius: 28px 28px 14px 14px;
+  background: linear-gradient(180deg, rgba(135, 58, 38, 0.48), rgba(45, 20, 48, 0.82));
+  border: 2px solid rgba(255, 198, 92, 0.55);
+}
+
+.deco-slot {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: rgba(20, 12, 34, 0.75);
+  border: 1.5px dashed rgba(255, 214, 102, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.deco-slot:hover {
+  transform: scale(1.06);
+  border-color: var(--gold);
+}
+
+.deco-slot.matched {
+  border-style: solid;
+  border-color: var(--emerald);
+  background: rgba(65, 226, 150, 0.16);
+}
+
+.deco-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.deco-tool {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(48, 28, 82, 0.86);
+  border: 1.5px solid rgba(255, 209, 102, 0.3);
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.deco-tool.selected {
+  background: linear-gradient(135deg, rgba(255, 209, 102, 0.3), rgba(255, 140, 45, 0.3));
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(255, 190, 50, 0.4);
+}
+
+/* Treasure Altar */
+.altar-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.altar-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(130px, 190px));
+  gap: 12px;
+  justify-content: center;
+}
+
+.altar-slot {
+  padding: 16px 12px;
+  border-radius: 18px;
+  border: 2px dashed rgba(255, 214, 102, 0.45);
+  background: rgba(25, 14, 48, 0.8);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.altar-slot.placed {
+  border-style: solid;
+  border-color: var(--gold);
+  background: rgba(255, 196, 65, 0.18);
+  box-shadow: 0 0 22px rgba(255, 196, 65, 0.4);
+}
+
+.altar-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+@media (max-width: 580px) {
+  .mirror-cell {
+    width: 44px;
+    height: 44px;
+  }
+  .sweet-tray {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .deco-arch-grid {
+    gap: 5px;
+    padding: 8px;
+  }
+}
